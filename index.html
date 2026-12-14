@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10294d">
+  <title>Etunes Experience | Appointment Letter Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/etunes-logo.png" alt="Etunes Experience logo"><span>PEOPLE OPERATIONS</span></div>
+    <div class="top-note">Appointment Letter Generator</div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">ETUNES EXPERIENCE MANAGEMENT</div>
+      <h1>Create an appointment letter</h1>
+      <p>Enter the employee details below and generate a print-ready PDF letter.</p>
+    </section>
+    <div class="notice"><strong>Private browser tool</strong><span>Details are used in this browser to create the PDF. They are not sent to a company database or saved to an HR dashboard.</span></div>
+    <form id="employeeForm" autocomplete="on">
+      <section class="panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Employee information</h2></div><p>Required employee and appointment details</p></div>
+        <div class="fields">
+          <label>Employee ID <input name="employee_id" required placeholder="e.g. ETU1001"></label>
+          <label>Employee name <input name="name" required placeholder="Full legal name"></label>
+          <label>Designation <input name="designation" required placeholder="Job title"></label>
+          <label>Department <input name="department" required placeholder="Department"></label>
+          <label>Date of joining <input name="joining_date" type="date" required></label>
+          <label>Issue date <input name="issue_date" type="date" required></label>
+          <label>Gross monthly salary (INR) <input name="monthly_salary" type="number" min="1" step="0.01" required placeholder="30000"></label>
+          <label>Work location <input name="work_location" required placeholder="Office / city / remote"></label>
+          <label>Email address <input name="email" type="email" placeholder="employee@example.com"></label>
+          <label>Phone number <input name="phone" type="tel" placeholder="+91"></label>
+          <label class="wide">Residential address <textarea name="address" rows="2" placeholder="Employee address"></textarea></label>
+        </div>
+      </section>
+      <section class="panel terms-panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Letter terms preview</h2></div><p>Based on the current Etunes generator</p></div>
+        <div class="terms-grid">
+          <div><b>Salary date</b><span>15th of each month</span></div>
+          <div><b>Probation</b><span>3 months</span></div>
+          <div><b>Work schedule</b><span>6 working days + 1 weekly off</span></div>
+          <div><b>Medical insurance</b><span>Proposed Rs. 300/month after probation, subject to law and required consent</span></div>
+          <div><b>Notice / separation</b><span>As per written employment policy and applicable law; notice period to be confirmed in writing</span></div>
+          <div><b>Leave / holidays</b><span>Company calendar and approval, while preserving statutory entitlements</span></div>
+        </div>
+        <p class="smallprint">Please verify all employment terms against the final policy and applicable law before issuing a letter.</p>
+      </section>
+      <div class="actions"><button class="primary" type="submit"><span>Generate appointment letter PDF</span><span aria-hidden="true">↗</span></button><button class="secondary" type="reset">Clear form</button></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <footer><span>ETUNES EXPERIENCE MANAGEMENT</span><span>HR DOCUMENT • CONFIDENTIAL</span></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>
